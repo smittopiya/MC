@@ -1,0 +1,80 @@
+package com.st.listview;
+
+import android.os.Bundle;
+import android.widget.ListView;
+import android.widget.SimpleAdapter;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.st.listview.R;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class MainActivity extends AppCompatActivity {
+
+    ListView listView;
+
+    String[] fruits = {
+            "Mango",
+            "Guava",
+            "Banana",
+            "Pineapple",
+            "Kiwi",
+            "Apple",
+            "Orange",
+            "Grapes",
+            "Papaya",
+            "Watermelon",
+            "Strawberry",
+            "Cherry",
+            "Pomegranate",
+            "Litchi",
+            "Coconut",
+            "Peach",
+            "Pear",
+            "Plum",
+            "Jackfruit",
+            "Dragon Fruit",
+            "Blueberry",
+            "Blackberry",
+            "Muskmelon",
+            "Lemon",
+            "Custard Apple"
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        setContentView(R.layout.activity_main);
+
+        listView = findViewById(R.id.listView);
+
+        ArrayList<HashMap<String, String>> data =
+                new ArrayList<>();
+
+        for (int i = 0; i < fruits.length; i++) {
+
+            HashMap<String, String> map =
+                    new HashMap<>();
+
+            map.put("name", fruits[i]);
+            map.put("data", "bottomdata");
+
+            data.add(map);
+        }
+
+        SimpleAdapter adapter = new SimpleAdapter(
+                this,
+                data,
+                R.layout.custom_list,
+                new String[]{"name", "data"},
+                new int[]{
+                        R.id.fruitName,
+                        R.id.fruitData
+                }
+        );
+
+        listView.setAdapter(adapter);
+    }
+}
