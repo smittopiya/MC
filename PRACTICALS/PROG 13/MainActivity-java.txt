@@ -1,0 +1,52 @@
+
+package com.st.radiogroup;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.RadioGroup;
+
+public class MainActivity extends Activity {
+
+    RadioGroup radioGroup;
+    ImageView imageFlag;
+    Button btnClear;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        radioGroup = findViewById(R.id.radioGroup);
+        imageFlag = findViewById(R.id.imageFlag);
+        btnClear = findViewById(R.id.btnClear);
+
+        //imageFlag.setVisibility(View.GONE);
+
+        imageFlag.setImageResource(R.drawable.ic_launcher_background);
+
+        radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+
+            if (checkedId == R.id.radioIndia) {
+                imageFlag.setImageResource(R.drawable.india);
+                imageFlag.setVisibility(View.VISIBLE);
+
+            } else if (checkedId == R.id.radioAustralia) {
+                imageFlag.setImageResource(R.drawable.australia);
+                imageFlag.setVisibility(View.VISIBLE);
+
+            } else if (checkedId == R.id.radioFiji) {
+                imageFlag.setImageResource(R.drawable.fiji);
+                imageFlag.setVisibility(View.VISIBLE);
+            }
+        });
+
+        btnClear.setOnClickListener(v -> {
+            radioGroup.clearCheck();
+            imageFlag.setImageDrawable(null);
+            imageFlag.setVisibility(View.GONE);
+        });
+    }
+}

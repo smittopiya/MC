@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:background="#FFF8FF">
+
+    <ImageView
+        android:id="@+id/imageFlag"
+        android:layout_width="260dp"
+        android:layout_height="170dp"
+        android:src="@drawable/ic_launcher_background" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radioIndia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="India"
+            android:textSize="18sp" />
+
+        <RadioButton
+            android:id="@+id/radioAustralia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Australia"
+            android:textSize="18sp" />
+
+        <RadioButton
+            android:id="@+id/radioFiji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fiji"
+            android:textSize="18sp" />
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnClear"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clear" />
+
+</LinearLayout>
