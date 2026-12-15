@@ -1,0 +1,29 @@
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class design1 extends AppCompatActivity {
+
+    TextView t_name, t_contact;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_design1);
+
+        // Initialize views
+        t_name = findViewById(R.id.tv_name);
+        t_contact = findViewById(R.id.tv_contact);
+
+        // Receive data
+        String name = getIntent().getStringExtra("name");
+        String contact = getIntent().getStringExtra("contact");
+
+        // Display data
+        t_name.setText("Name: " + name);
+        t_contact.setText("Contact: " + contact);
+    }
+}
