@@ -1,0 +1,54 @@
+package com.st.toast;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText editTextUrl;
+    Button btnDisplay;
+    TextView txtResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        editTextUrl = findViewById(R.id.editTextUrl);
+        btnDisplay = findViewById(R.id.btnDisplay);
+        txtResult = findViewById(R.id.txtResult);
+
+        btnDisplay.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String url = editTextUrl.getText().toString().trim();
+
+                if (url.isEmpty()) {
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Please enter a URL",
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                } else {
+
+                    txtResult.setText("Entered URL: " + url);
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "URL displayed successfully",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+            }
+        });
+    }
+}
